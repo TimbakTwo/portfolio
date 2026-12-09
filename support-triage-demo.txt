@@ -1,0 +1,14 @@
+# Support triage demo
+
+This local demo uses synthetic support requests and a deterministic classifier fixture.
+
+| Sample request | Queue | Outcome |
+| --- | --- | --- |
+| Unexpected invoice charge | Billing | Routed as a routine billing ticket |
+| Login error | Technical | Routed as a routine technical ticket |
+| Urgent account lockout | Human review | Flagged for urgency |
+| Request without a clear category | Human review | Flagged for an unknown category |
+
+Repeating the four requests with the same event IDs returns HTTP 200 and the original ticket IDs. A new request creates a ticket with HTTP 201. Reusing the same ID with different content returns HTTP 409.
+
+Eight tests passed. Provider failures and invalid classifier output were checked with simulated responses.

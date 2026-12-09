@@ -1,0 +1,12 @@
+AI follow-up drafts with human approval
+Synthetic test evidence
+
+Trigger: a synthetic lead inquiry entered in Google Sheets
+Draft subject: Following Up on Your Inquiry About Lead Positioning
+Gmail: draft created for human review
+Google Sheets: row updated to Drafted
+Slack: approval notification contained the same subject
+Make run: all five steps succeeded
+Immediate repeat run: no new rows reported and no additional draft or alert observed
+
+This evidence comes from manual runs. Scheduled polling was outside the test.

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evan de Leon’s work in lead follow-up, operations reporting, and support triage.">
+  <meta name="theme-color" content="#183262">
+  <title>Evan de Leon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top">Evan de Leon</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="opening">
+      <div class="wrap">
+        <section class="hero" aria-labelledby="intro">
+          <h1 id="intro">From incoming lead to&nbsp;reviewable draft</h1>
+          <div class="hero-aside">
+            <p>I build workflows for lead follow-up, weekly reporting, and support triage.</p>
+            <a class="button" href="#follow-up">See the lead workflow</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="work wrap" id="projects" aria-labelledby="projects-title">
+      <div class="work-heading">
+        <h2 id="projects-title">Projects</h2>
+        <ul aria-label="Jump to a project">
+          <li><a href="#follow-up">Lead follow-up</a></li>
+          <li><a href="#reporting">Weekly reporting</a></li>
+          <li><a href="#triage">Support triage</a></li>
+        </ul>
+      </div>
+
+      <article class="featured" id="follow-up" aria-labelledby="lead-title">
+        <div class="scenario">
+          <figure>
+            <a href="images/make-run.png" aria-label="Open the full-size Make scenario">
+              <img src="images/make-run.png" width="1064" height="589" alt="Make scenario connecting Google Sheets, DeepSeek, Gmail, and Slack, with error handling branches" fetchpriority="high">
+            </a>
+            <figcaption>Make scenario after a successful manual test with a sample lead.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/lead-follow-up-sheet.png" aria-label="Open the full-size Google Sheets screenshot">
+              <img src="images/lead-follow-up-sheet.png" width="1246" height="287" alt="Google Sheets lead tracker showing sample inquiries, including Maya Santos, with Drafted in the Status column" loading="lazy">
+            </a>
+            <figcaption>Sample leads in Google Sheets with their status set to Drafted.</figcaption>
+          </figure>
+        </div>
+        <div class="featured-notes">
+          <h3 id="lead-title">AI follow-up drafts with human review</h3>
+          <p>Make takes a lead from Google Sheets, uses DeepSeek to write a reply, saves it as a Gmail draft, marks the lead <code>Drafted</code>, and alerts a reviewer in Slack.</p>
+          <h4>Manual test</h4>
+          <p>All five steps completed. An immediate rerun found zero new rows and created no extra draft or alert.</p>
+          <h4>My contribution</h4>
+          <p>I built and tested the Make scenario with sample leads. I used Codex to debug the model response, subject mapping, and status update.</p>
+          <details>
+            <summary>View sample draft and Slack alert</summary>
+            <div class="examples">
+              <figure>
+                <a href="images/gmail-draft-example.png" aria-label="Open the full-size Gmail draft">
+                  <img src="images/gmail-draft-example.png" width="1354" height="1162" alt="Follow-up Gmail draft for the sample lead" loading="lazy">
+                </a>
+                <figcaption>Edited to show the intended signature.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/slack-review-example.png" aria-label="Open the full-size Slack alert">
+                  <img src="images/slack-review-example.png" width="2188" height="718" alt="Slack alert asking a reviewer to check the follow-up draft" loading="lazy">
+                </a>
+                <figcaption>Edited to show the intended subject format.</figcaption>
+              </figure>
+            </div>
+          </details>
+          <a class="evidence-link" href="lead-follow-up-demo.txt" download>Download the run notes</a>
+        </div>
+      </article>
+
+      <article class="case report" id="reporting" aria-labelledby="report-title">
+        <div class="case-copy">
+          <h3 id="report-title">Weekly operations report</h3>
+          <p class="tools">Python, CSV, Markdown</p>
+          <p>One command turns an order export into a weekly comparison of volume and completed sales, with a channel breakdown and overdue orders. The script validates inputs and flags conflicting duplicate order IDs.</p>
+          <p>I used Codex to design, build, and check the report generator. A fresh run reproduced the saved report exactly.</p>
+          <a href="weekly-operations-demo.md" download>Download the sample report</a>
+        </div>
+        <div>
+          <table>
+            <caption>Report excerpt using synthetic data</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Previous week</th><th scope="col">Current week</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Total orders</th><td>3</td><td>4</td></tr>
+              <tr><th scope="row">Completed sales</th><td>₱1,300.00</td><td>₱2,399.50</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">One overdue order was flagged for follow-up.</p>
+          <details>
+            <summary>View the report mockup</summary>
+            <figure class="detail-figure">
+              <img src="images/weekly-report-synthetic.png" alt="Illustrative report showing the same synthetic figures as the sample report" loading="lazy">
+              <figcaption>Illustrative layout based on the Markdown report.</figcaption>
+            </figure>
+          </details>
+        </div>
+      </article>
+
+      <article class="case triage" id="triage" aria-labelledby="triage-title">
+        <div class="case-copy">
+          <h3 id="triage-title">Support ticket triage</h3>
+          <p class="tools">Python, FastAPI, SQLite, Webhooks</p>
+          <p>A webhook validates support requests and routes them to a queue. Urgent, unclear, or failed classifications go to human review. Replaying the same event returns the existing ticket.</p>
+          <p>I commissioned the project and used Codex to plan, implement, and verify it. The reviewer can correct a classification while the service keeps the original result.</p>
+          <a href="support-triage-demo.txt" download>Download the demo notes</a>
+        </div>
+        <div>
+          <dl class="ticket">
+            <div><dt>Sample request</dt><dd>Urgent account lockout</dd></div>
+            <div><dt>Destination</dt><dd>Human review</dd></div>
+            <div><dt>Reason</dt><dd>Flagged for urgency</dd></div>
+          </dl>
+          <p class="table-note">Eight tests passed, covering routing, duplicate delivery, retries, and review decisions. The demo uses synthetic tickets and a fixed classifier. Provider failures were simulated.</p>
+          <details>
+            <summary>View the triage interface mockup</summary>
+            <figure class="detail-figure">
+              <img src="images/support-triage-synthetic.png" alt="Illustrative support dashboard with synthetic tickets and review actions" loading="lazy">
+              <figcaption>Illustrative interface for the local API demo.</figcaption>
+            </figure>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <img class="portrait" src="images/evan-profile.png" alt="Evan de Leon" loading="lazy">
+        <div>
+          <h2 id="about-title">About Evan</h2>
+          <p>I’m building practical AI automation projects that connect everyday tools, organize incoming requests, and turn operational data into clear reports. I’m pursuing an entry-level remote role in AI automation or workflow operations.</p>
+          <div class="profiles" aria-label="Social profiles" role="group">
+            <a href="https://www.linkedin.com/in/evan-de-leon-189636275/" target="_blank" rel="noopener noreferrer" aria-label="Evan de Leon on LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 19H5V9.5h3V19ZM6.5 8.2a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 19h-3v-4.62c0-1.1-.02-2.52-1.53-2.52-1.54 0-1.77 1.2-1.77 2.44V19h-3V9.5h2.88v1.3h.04a3.15 3.15 0 0 1 2.83-1.56C18.48 9.24 19 11.2 19 13.76V19Z"/></svg>
+            </a>
+            <a href="https://github.com/TimbakTwo" target="_blank" rel="noopener noreferrer" aria-label="Evan de Leon on GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.09-1.15 3.09-1.15.62 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.07v3.12c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap masthead-inner"><span>Evan de Leon</span><a href="#top">Back to top</a></div></footer>
+</body>
+</html>
